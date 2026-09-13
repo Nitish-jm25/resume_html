@@ -3,21 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NITISH RAJ J M - Resume</title>
+    <title>Nitish Raj J M - Resume</title>
+
     <style>
         @page {
-            size: letter;
+            size: Letter;
             margin: 0.3in;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
             font-family: "Times New Roman", Times, serif;
-            color: #000000;
-            background-color: #ffffff;
+            font-size: 10.5pt;
+            line-height: 1.22;
+            color: #000;
+            background: #fff;
             margin: 0;
             padding: 20px;
-            font-size: 10.5pt;
-            line-height: 1.3;
         }
 
         .resume-container {
@@ -25,229 +30,528 @@
             margin: 0 auto;
         }
 
-        /* Header Layout */
+        /* Links */
+        a {
+            color: #000;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: #000;
+        }
+
+        a:hover {
+            color: #000;
+            text-decoration: underline;
+        }
+
+        a:active {
+            color: #000;
+        }
+
+        /* Header */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1.5px solid #000000;
-            padding-bottom: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 5px;
         }
 
-        .header-text {
-            flex-grow: 1;
+        .header-left {
+            flex: 1;
         }
 
-        .header-text h1 {
-            font-size: 20pt;
-            margin: 0 0 4px 0;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .name {
+            font-size: 21pt;
+            font-weight: bold;
+            margin-bottom: 3px;
         }
 
-        .contact-info {
-            font-size: 10pt;
+        .contact {
+            font-size: 10.5pt;
+            line-height: 1.35;
         }
 
-        .contact-info a {
-            color: #000000;
-            text-decoration: none;
-        }
-
-        /* Slightly increased photo size suitable for single page */
-        .profile-photo {
+        .photo {
             width: 100px;
             height: 122px;
             object-fit: cover;
-            border: 1px solid #000000;
+            border: 1px solid #000;
             margin-left: 15px;
         }
 
-        /* Section Styling */
+        /* Sections */
+        .section {
+            margin-top: 7px;
+        }
+
         .section-title {
             font-size: 11.5pt;
             font-weight: bold;
             text-transform: uppercase;
-            border-bottom: 1px solid #000000;
-            margin-top: 7px;
-            margin-bottom: 3px;
-            padding-bottom: 2px;
-            letter-spacing: 0.5px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 1px;
+            margin-bottom: 4px;
         }
 
-        p {
-            margin: 0 0 4px 0;
-        }
-
-        ul {
-            margin: 1px 0 3px 18px;
-            padding: 0;
-        }
-
-        li {
-            margin-bottom: 1px;
-        }
-
-        .flex-row {
-            display: flex;
-            justify-content: space-between;
-            font-weight: bold;
-        }
-
-        .item-subtitle {
-            font-style: italic;
-            margin-bottom: 3px;
-        }
-
-        .skills-list p {
-            margin-bottom: 3px;
-        }
-
-        @media print {
-            body {
-                padding: 0;
-            }
-            .resume-container {
-                width: 100%;
-            }
-        }
-
-        a{
-         color: #000000;
-         text-decoration: none;
-        }
-
-        a:visited {
-          color: #000000;
-        }
-
-        a:hover {
-         color: #000000;
-         text-decoration: underline;
-        }
-        a:active {
-            color: #000000;
-        }
+        /* Summary */
         .summary {
             text-align: justify;
             text-justify: inter-word;
             hyphens: auto;
+            margin: 0;
+        }
+
+        /* Common Row */
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            width: 100%;
+        }
+
+        .left {
+            flex: 1;
+        }
+
+        .right {
+            margin-left: 20px;
+            white-space: nowrap;
+        }
+
+        /* Education */
+        .education-item {
+            margin-bottom: 2px;
+        }
+
+        .item-title {
+            font-weight: bold;
+        }
+
+        .item-subtitle {
+            margin: 2px 0;
+        }
+
+        .cgpa {
+            margin-top: 2px;
+        }
+
+        /* Skills */
+        .skills p {
+            margin: 1px 0;
+        }
+
+        .skills strong {
+            font-weight: bold;
+        }
+
+        /* Internship / Projects / Activities */
+        .item {
+            margin-bottom: 4px;
+        }
+
+        .item-header {
+            font-weight: bold;
+        }
+
+        ul {
+            margin: 2px 0 2px 17px;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 1.5px;
+        }
+
+        /* Projects */
+        .project {
+            margin-bottom: 5px;
+        }
+
+        .project + .project {
+            margin-top: 5px;
+        }
+
+        .project-title {
+            font-weight: bold;
+        }
+
+        .tech {
+            font-style: italic;
+            margin-top: 1px;
+        }
+
+        /* Certifications */
+        .certifications p {
+            margin: 1px 0;
+        }
+
+        /* Print */
+        @media print {
+            body {
+                padding: 0;
+                font-size: 10.5pt;
+            }
+
+            .resume-container {
+                max-width: none;
+            }
+
+            a {
+                color: #000 !important;
+                text-decoration: none !important;
+            }
+
+            .photo {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
         }
     </style>
 </head>
+
 <body>
 
 <div class="resume-container">
 
-    <!-- HEADER SECTION -->
-    <div class="header">
-        <div class="header-text">
-            <h1>NITISH RAJ J M</h1>
-            <div class="contact-info">
-              Phone: +91 91502 62637 |
-              Email:
-         <a href="mailto:jmnitishraj@gmail.com">jmnitishraj@gmail.com</a><br>
+    <!-- HEADER -->
+    <header class="header">
 
-         LinkedIn:
-         <a href="https://www.linkedin.com/in/jmnitishraj3325" target="_blank">
-         linkedin.com/in/jmnitishraj3325
-         </a>
-    |
-         GitHub:
-         <a href="https://github.com/Nitish-jm25" target="_blank">
-         github.com/Nitish-jm25
-          </a><br>
+        <div class="header-left">
 
-          Location: Chennai, Tamil Nadu, India
-          </div>
+            <div class="name">
+                NITISH RAJ J M
+            </div>
+
+            <div class="contact">
+
+                <strong>Phone:</strong>
+                <a href="tel:+919150262637">
+                    +91 91502 62637
+                </a>
+
+                &nbsp; | &nbsp;
+
+                <strong>Email:</strong>
+                <a href="mailto:jmnitishraj@gmail.com">
+                    jmnitishraj@gmail.com
+                </a>
+
+                <br>
+
+                <strong>LinkedIn:</strong>
+                <a href="https://www.linkedin.com/in/nitishraj3325"
+                   target="_blank">
+                    linkedin.com/in/nitishraj3325
+                </a>
+
+                &nbsp; | &nbsp;
+
+                <strong>GitHub:</strong>
+                <a href="https://github.com/Nitish-jm25"
+                   target="_blank">
+                    github.com/Nitish-jm25
+                </a>
+
+                <br>
+
+                <strong>Location:</strong>
+                Chennai, Tamil Nadu, India
+
+            </div>
+
         </div>
-        <img class="profile-photo" src="photo.jpeg" alt="Nitish Raj J M Photo">
-    </div>
 
-    <!-- SUMMARY -->
-    <div class="section-title">Professional Summary</div>
-    <p class="summary">Final-year Artificial Intelligence and Data Science student with a strong foundation in Python, Java, and SQL. Skilled in web development, data analysis, and machine learning through academic and personal projects. Seeking an entry-level opportunity to apply my technical skills, continuously learn, and contribute to building impactful software solutions.</p>
+        <img src="photo.jpeg"
+             alt="Nitish Raj J M"
+             class="photo">
+
+    </header>
+
+
+    <!-- PROFESSIONAL SUMMARY -->
+    <section class="section">
+
+        <div class="section-title">
+            Professional Summary
+        </div>
+
+        <p class="summary">
+            B.Tech Artificial Intelligence and Data Science student graduating in 2027
+            with a strong foundation in programming, problem solving, and software
+            development. Have hands-on experience building machine learning and
+            full-stack applications using Python, SQL, and modern web technologies.
+            Familiar with machine learning, data analysis, prompt engineering, and
+            developing AI-based solutions. Experienced in working on academic projects,
+            hackathons, and team-based development. Looking for an entry-level
+            opportunity where I can apply my skills, learn from experienced teams,
+            and contribute to real-world projects.
+        </p>
+
+    </section>
+
 
     <!-- EDUCATION -->
-    <div class="section-title">Education</div>
-    <div class="flex-row">
-        <span>Bachelor of Technology in Artificial Intelligence and Data Science</span>
-        <span>2023 – 2027</span>
-    </div>
-    <div class="flex-row" style="font-weight: normal;">
-        <span>Velammal Engineering College, Chennai, Tamil Nadu</span>
-        <span><b>CGPA:</b> 8.17</span>
-    </div>
+    <section class="section">
+
+        <div class="section-title">
+            Education
+        </div>
+
+        <div class="education-item">
+
+            <div class="row">
+
+                <div class="left item-title">
+                    Bachelor of Technology in Artificial Intelligence and Data Science
+                </div>
+
+                <div class="right">
+                    2023 – 2027
+                </div>
+
+            </div>
+
+            <div class="item-subtitle">
+                Velammal Engineering College, Chennai, Tamil Nadu
+            </div>
+
+            <div class="cgpa">
+                <strong>CGPA:</strong> 8.17
+            </div>
+
+        </div>
+
+    </section>
+
 
     <!-- KEY SKILLS -->
-    <div class="section-title">Key Skills</div>
-    <div class="skills-list">
-        <p>• <b>Programming Languages:</b> Python, Java, SQL</p>
-        <p>• <b>Databases:</b> MySQL, MongoDB</p>
-        <p>• <b>Web Development:</b> HTML, CSS, JavaScript, FastAPI</p>
-        <p>• <b>AI/ML:</b> Data Analysis, Machine Learning, Pandas, NumPy, Scikit-Learn</p>
-        <p>• <b>Developer Tools:</b> Git, VS Code, Jupyter Notebook, Streamlit, Render, Vercel</p>
-        <p>• <b>Soft Skills:</b> Adaptability, Team Collaboration, Problem Solving, Time Management</p>
-    </div>
+    <section class="section">
 
-    <!-- EXPERIENCE -->
-    <div class="section-title">Internship Experience</div>
-    <div class="flex-row">
-        <span>AI Trainee — Trios Technologies</span>
-        <span>2026</span>
-    </div>
-    <ul>
-        <li>Built Python-based ML/DL mini-projects focusing on core Machine Learning and Deep Learning concepts.</li>
-        <li>Executed end-to-end Machine Learning workflows, including data preprocessing, feature engineering, model training, and performance evaluation.</li>
-    </ul>
+        <div class="section-title">
+            Key Skills
+        </div>
+
+        <div class="skills">
+
+            <p>
+                <strong>Programming Languages:</strong>
+                Python, SQL
+            </p>
+
+            <p>
+                <strong>Databases:</strong>
+                MySQL, MongoDB
+            </p>
+
+            <p>
+                <strong>Web Development:</strong>
+                HTML, CSS, React, Node.js, Express.js, FastAPI, REST APIs
+            </p>
+
+            <p>
+                <strong>AI/ML:</strong>
+                Data Analysis, Machine Learning, Prompt Engineering,
+                Pandas, NumPy, Scikit-Learn
+            </p>
+
+            <p>
+                <strong>Developer Tools:</strong>
+                Git, VS Code, Jupyter Notebook, Streamlit, Render, Vercel
+            </p>
+
+            <p>
+                <strong>Soft Skills:</strong>
+                Adaptability, Team Collaboration, Problem Solving, Time Management
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTERNSHIP EXPERIENCE -->
+    <section class="section">
+
+        <div class="section-title">
+            Internship Experience
+        </div>
+
+        <div class="item">
+
+            <div class="row">
+
+                <div class="left item-header">
+                    AI Trainee — Trios Technologies
+                </div>
+
+                <div class="right">
+                    2026
+                </div>
+
+            </div>
+
+            <ul>
+
+                <li>
+                    Gained hands-on experience in developing Python-based
+                    machine learning applications through the StudentIQ project.
+                </li>
+
+                <li>
+                    Learned and applied data preprocessing, exploratory data analysis,
+                    feature engineering, and machine learning techniques.
+                </li>
+
+                <li>
+                    Gained practical experience in model evaluation and deploying
+                    applications using Streamlit.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
 
     <!-- PROJECTS -->
-    <div class="section-title">Projects</div>
-    <div class="flex-row">
-        <span>Cinesphere – AI Movie Recommendation & Social Platform</span>
-        <span>2026</span>
-    </div>
-    <div class="item-subtitle"><b>Technologies:</b> React, TypeScript, FastAPI, Python, Scikit-learn, MongoDB, PostgreSQL</div>
-    <ul>
-        <li>Developed a full-stack AI-powered movie recommendation and social platform with personalized recommendations and interactive social features.</li>
-        <li>Published a research paper on the project architecture and results at the VEC AI & Data Science Conference 2026.</li>
-    </ul>
-    <p>
-    <b>Live Demo:</b>
-    <a href="https://cinisphere-app.vercel.app/">cinisphere-app.vercel.app</a>
-    </p>
+    <section class="section">
 
-    <div class="flex-row">
-        <span>Student Performance Analyzer</span>
-        <span>2025</span>
-    </div>
-    <div class="item-subtitle"><b>Technologies:</b> Python, Streamlit, Pandas, Plotly</div>
-    <ul>
-        <li>Engineered an interactive web dashboard to analyze academic performance records and automatically identify at-risk students.</li>
-        <li>Automated grade calculation workflows and visualized key performance metrics through dynamic Plotly charts.</li>
-    </ul>
-    <p>
-    <b>Live Demo:</b>
-    <a href="https://student-performance-analyser-2pxlohovfdgikyqy9tybgw.streamlit.app/">
-    student-performance-analyser.streamlit.app
-    </a>
-    </p>
+        <div class="section-title">
+            Projects
+        </div>
+
+
+        <!-- CINESPHERE -->
+        <div class="project">
+
+            <div class="project-title">
+                Cinesphere – AI-Powered Movie Recommendation & Social Platform
+            </div>
+
+            <div class="tech">
+                Technologies: React, TypeScript, FastAPI, Python,
+                Scikit-learn, MongoDB, PostgreSQL
+            </div>
+
+            <ul>
+
+                <li>
+                    Developed a full-stack movie recommendation and social
+                    platform using React, TypeScript, and FastAPI.
+                </li>
+
+                <li>
+                    Implemented personalized ML-based recommendations and
+                    database-backed social features through REST APIs.
+                </li>
+
+                <li>
+                    Led project development and presentation, and published
+                    a research paper at the VEC AI & Data Science Conference 2026.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- GENAI COPILOT -->
+        <div class="project">
+
+            <div class="project-title">
+                GenAI Social-Media Sentiment & Auto-Response Copilot
+            </div>
+
+            <div class="tech">
+                Technologies: Python, FastAPI, React, Scikit-learn,
+                Gemini, RAG, Machine Learning
+            </div>
+
+            <ul>
+
+                <li>
+                    Built an AI-powered support copilot to classify intent,
+                    sentiment, emotion, topic, and urgency from social-media messages.
+                </li>
+
+                <li>
+                    Developed a hybrid ML + LLM pipeline using TF-IDF,
+                    Linear SVM, and Gemini for intelligent classification and fallback.
+                </li>
+
+                <li>
+                    Implemented RAG-based response generation using brand
+                    knowledge and escalation policies to draft context-aware
+                    customer responses.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
 
     <!-- CERTIFICATIONS -->
-    <div class="section-title">Certifications</div>
-    <ul>
-        <li><b>IBM:</b> Certified in Artificial Intelligence Fundamentals (2026)</li>
-        <li><b>NPTEL:</b> Certified in Cloud Computing (2026)</li>
-        <li><b>PySpark Certification:</b> Imarticus Learning (Skill India / NSDC Approved) (2025)</li>
-    </ul>
+    <section class="section">
 
-    <!-- LEADERSHIP & EXTRACURRICULAR -->
-    <div class="section-title">Leadership & Extracurricular Activities</div>
-    <ul>
-        <li><b>Project Lead:</b>  Led the design, development, and presentation of the Cinesphere.</li>
-        <li><b>Hackathon Participant:</b> Led a team during the AIVENTRA 24-Hour Hackathon to build an AI-powered forensic triage system using Medo AI.</li>
-    </ul>
+        <div class="section-title">
+            Certifications
+        </div>
+
+        <div class="certifications">
+
+            <p>
+                <strong>IBM:</strong>
+                Certified in Artificial Intelligence Fundamentals (2026)
+            </p>
+
+            <p>
+                <strong>Microsoft:</strong>
+                Azure Essentials (2026)
+            </p>
+
+            <p>
+                <strong>NPTEL:</strong>
+                Cloud Computing (2026)
+            </p>
+
+            <p>
+                <strong>Imarticus Learning:</strong>
+                PySpark Certification — Skill India / NSDC Approved (2025)
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEADERSHIP & ACTIVITIES -->
+    <section class="section">
+
+        <div class="section-title">
+            Leadership & Activities
+        </div>
+
+        <ul>
+
+            <li>
+                <strong>Project Lead – Cinesphere:</strong>
+                Led the design, development, and presentation of the
+                full-stack AI movie recommendation and social platform.
+            </li>
+
+            <li>
+                <strong>Hackathon Team Lead:</strong>
+                Led a team to build an AI-powered forensic triage system
+                at the AIVENTRA 24-Hour Hackathon.
+            </li>
+
+        </ul>
+
+    </section>
 
 </div>
 
